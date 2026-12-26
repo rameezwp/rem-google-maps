@@ -2,8 +2,8 @@
 Contributors: webcodingplace
 Tags: real estate, property, listings,  wp property, realty, real estate manager, properties, listing, wpml, property management system, wordpress real estate, real estate CMS, wp real estate, wp agent, German, Spanish, Russian, Arabic, Czech, Persian, Greek, Danish
 Requires at least: 3.5
-Tested up to: 6.9
-Stable tag: 4.3
+Tested up to: 7.2
+Stable tag: 4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,13 @@ Search on Google Map with Radius and other options
 Search on Google Map with Radius and other options
 
 == Changelog ==
+
+= 4.4 – 26 December 2026 =
+- Important: The shared Google Maps API key was removed. Add your own key in Real Estate Manager > Settings > Maps Settings
+- Feature Added: New address search, based on Places API (New). Keys with the older Places API keep working
+- Feature Added: Administrators see a message on the map when the API key is missing
+- Enhancement: Default radius changed from 10 to 300
+- Bug Fixed: Default map location was in China instead of the USA
 
 = 4.3 – 05 September 2026 =
 - Feature Added: New "radius" and "radius_unit" attributes for the [rem_map_area] shortcode to set the default radius search value and unit

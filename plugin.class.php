@@ -99,7 +99,7 @@ class REM_Map_Filters
 		extract( shortcode_atts( array(
 			'address' => 'USA',
 			'lat' => '38.7946',
-			'long' => '106.5348',
+			'long' => '-106.5348',
 			'zoom' => '5',
 			'single_result_zoom' => '14',
 			'map_styles' => stripcslashes(rem_get_option('maps_styles')),
@@ -112,7 +112,7 @@ class REM_Map_Filters
 		), $attrs ) );
 
 
-		$maps_api = apply_filters( 'rem_maps_api', 'AIzaSyCP_Lm-QHmD4wfhJMHfpokd25lfpZ2_sak' );
+		$maps_api = apply_filters( 'rem_maps_api', '' );
 
 		if (is_ssl()) {
 		    wp_enqueue_script( 'rem-google-maps', 'https://maps.googleapis.com/maps/api/js?key='.$maps_api.'&libraries=places' );
@@ -122,7 +122,11 @@ class REM_Map_Filters
 
 		wp_enqueue_script( 'rem-infobox-js', plugin_dir_url( __FILE__ ).'js/infobox.min.js', array('jquery') );
 		wp_enqueue_script( 'rem-oms-js', plugin_dir_url( __FILE__ ).'js/oms.min.js', array('jquery') );
-		wp_enqueue_script( 'rem-clusters-js', plugin_dir_url( __FILE__ ).'js/clusters.js', array('jquery') );
+		// Older versions of Real Estate Manager do not have this script
+		if ( ! wp_script_is( 'rem-address-search', 'registered' ) ) {
+			wp_register_script( 'rem-address-search', plugin_dir_url( __FILE__ ).'js/address-search.js', array() );
+		}
+		wp_enqueue_script( 'rem-clusters-js', plugin_dir_url( __FILE__ ).'js/clusters.js', array('jquery', 'rem-address-search') );
 		wp_enqueue_style( 'rem-mapglobal-css', plugin_dir_url( __FILE__ ).'css/style.css' );
 
         $script_settings = array(
@@ -143,6 +147,10 @@ class REM_Map_Filters
 
 
 		ob_start();
+
+			if ( $maps_api == '' && current_user_can( 'manage_options' ) ) {
+				echo '<p class="alert alert-warning">' . esc_html__( 'This map needs a Google Maps API key. Add it in Real Estate Manager → Settings → Maps Settings. Only administrators see this message.', 'rem-map-filters' ) . '</p>';
+			}
 
 			include 'inc/render-map.php';
 

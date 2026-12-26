@@ -434,18 +434,14 @@
 	function radiusSearchPrepare(){
 		map.controls[google.maps.ControlPosition[options.radiusOptionsPos]].push(document.getElementById('fmp_radius'));
 		
-		var searchBox = new google.maps.places.SearchBox(document.getElementById('rem_search_addresses'));
-		/* listen for location select and append marker to the first place*/
-		google.maps.event.addListener(searchBox, 'places_changed', function() {
-			var places = searchBox.getPlaces();
-			if( places[0] ){
-				prepareRadiusSearch( places[0].geometry.location );
-				map.setCenter( places[0].geometry.location );
-			}
+		/* listen for location select and move the radius marker there */
+		remAddressSearch(document.getElementById('rem_search_addresses'), function(location) {
+			prepareRadiusSearch( location );
+			map.setCenter( location );
 			
 			/* CUSTOM EVENT */
 			if( options.onRadiusMarkerMove !== undefined ){
-				options.onRadiusMarkerMove( radiusMarker, radiusCircle, places[0].geometry.location.lat(), places[0].geometry.location.lng() );
+				options.onRadiusMarkerMove( radiusMarker, radiusCircle, location.lat(), location.lng() );
 			}
 		});
 		
